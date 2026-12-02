@@ -1,0 +1,2 @@
+SELECT DISTINCT ?o WHERE { <{u}> (<http://www.w3.org/2000/01/rdf-schema#subClassOf>|<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>) ?o .
+FILTER(!regex(str(?o),"^http://www.wikidata.org/")) FILTER(isIRI(?o)) }

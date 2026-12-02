@@ -1,0 +1,3 @@
+PREFIX bif:<bif:>
+SELECT ?interest (COUNT(?interest) as ?typeCount) WHERE { ?interest ?p ?URI.
+FILTER(bif:contains(?URI,"'{t}'") && regex(str(?interest),"^http://dbpedia.org/")). } GROUP BY ?interest ORDER BY DESC(?typeCount) LIMIT 5

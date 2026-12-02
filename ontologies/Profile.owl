@@ -1,0 +1,775 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE rdf:RDF [
+    <!ENTITY spec "http://xmlns.com/foaf/spec/#" >
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY owl2 "http://www.w3.org/2006/12/owl2#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY owl2xml "http://www.w3.org/2006/12/owl2-xml#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+    <!ENTITY profile "http://semantic.ege.edu.tr/Ontology/Profile.owl#" >
+    <!ENTITY foaf "http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#" >
+    <!ENTITY foaf_proje "http://semantic.ege.edu.tr/Ontology/foaf_proje.owl/" >
+    <!ENTITY metaprofile "http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#" >
+    <!ENTITY Vaccine_Ontology "http://www.semanticweb.org/ontologies/Vaccine_Ontology.owl#" >
+    <!ENTITY FoodMenuOntology "http://semantic.ege.edu.tr/Ontology/FoodMenu.owl#" >
+]>
+
+
+<rdf:RDF xmlns="http://semantic.ege.edu.tr/Ontology/Profile.owl#"
+     xml:base="http://semantic.ege.edu.tr/Ontology/Profile.owl"
+     xmlns:spec="http://xmlns.com/foaf/spec/#"
+     xmlns:Vaccine_Ontology="http://www.semanticweb.org/ontologies/Vaccine_Ontology.owl#"
+     xmlns:foaf="http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#"
+     xmlns:owl2="http://www.w3.org/2006/12/owl2#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:foaf_proje="http://semantic.ege.edu.tr/Ontology/foaf_proje.owl/"
+     xmlns:owl2xml="http://www.w3.org/2006/12/owl2-xml#"
+     xmlns:metaprofile="http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:FoodMenuOntology="http://semantic.ege.edu.tr/Ontology/FoodMenu.owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:profile="http://semantic.ege.edu.tr/Ontology/Profile.owl#">
+    <owl:Ontology rdf:about="http://semantic.ege.edu.tr/Ontology/Profile.owl">
+        <owl:imports rdf:resource="http://semantic.ege.edu.tr/Ontology/MetaProfile.owl"/>
+        <owl:imports rdf:resource="http://semantic.ege.edu.tr/Ontology/foaf_proje.owl"/>
+        <owl:imports rdf:resource="http://schema.rdfs.org/all"/>
+        <owl:imports rdf:resource="http://semantic.ege.edu.tr/Ontology/FoodMenu.owl"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#isWorking -->
+
+    <owl:AnnotationProperty rdf:about="&profile;isWorking">
+        <rdfs:domain rdf:resource="&Vaccine_Ontology;WorkingPerson"/>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasMaxValue -->
+
+    <owl:ObjectProperty rdf:about="&metaprofile;hasMaxValue">
+        <rdfs:domain rdf:resource="&metaprofile;Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasMinValue -->
+
+    <owl:ObjectProperty rdf:about="&metaprofile;hasMinValue">
+        <rdfs:domain rdf:resource="&metaprofile;Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#name -->
+
+    <owl:ObjectProperty rdf:about="&metaprofile;name">
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#canEat -->
+
+    <owl:ObjectProperty rdf:about="&profile;canEat"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#hasAgeInterval -->
+
+    <owl:ObjectProperty rdf:about="&profile;hasAgeInterval">
+        <rdfs:range rdf:resource="&metaprofile;AgeInterval"/>
+        <rdfs:domain rdf:resource="&metaprofile;Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#hasMaxValueAge -->
+
+    <owl:ObjectProperty rdf:about="&profile;hasMaxValueAge">
+        <rdfs:range rdf:resource="&metaprofile;AgeInterval"/>
+        <rdfs:subPropertyOf rdf:resource="&metaprofile;hasMaxValue"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#hasMinValueAge -->
+
+    <owl:ObjectProperty rdf:about="&profile;hasMinValueAge">
+        <rdfs:range rdf:resource="&metaprofile;AgeInterval"/>
+        <rdfs:subPropertyOf rdf:resource="&metaprofile;hasMinValue"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#hasOccupation -->
+
+    <owl:ObjectProperty rdf:about="&profile;hasOccupation">
+        <rdfs:range rdf:resource="&metaprofile;Occupation"/>
+        <rdfs:domain rdf:resource="&metaprofile;Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#isAllergicTo -->
+
+    <owl:ObjectProperty rdf:about="&profile;isAllergicTo">
+        <rdfs:domain rdf:resource="&foaf_proje;Person"/>
+        <rdfs:range rdf:resource="&FoodMenuOntology;Ingredient"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#name -->
+
+    <owl:DatatypeProperty rdf:about="&metaprofile;name"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#isWorking -->
+
+    <owl:DatatypeProperty rdf:about="&profile;isWorking">
+        <rdfs:range rdf:resource="&xsd;boolean"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#ageValue -->
+
+    <owl:DatatypeProperty rdf:about="&foaf;ageValue">
+        <rdfs:domain rdf:resource="&metaprofile;AgeInterval"/>
+        <rdfs:domain rdf:resource="&foaf;Age"/>
+        <rdfs:range rdf:resource="&xsd;integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#can-be -->
+
+    <owl:DatatypeProperty rdf:about="&foaf;can-be"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://dbpedia.org/ontology/PopulatedPlace -->
+
+    <rdf:Description rdf:about="http://dbpedia.org/ontology/PopulatedPlace">
+        <owl:equivalentClass rdf:resource="&metaprofile;Country"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#AgeInterval -->
+
+    <owl:Class rdf:about="&metaprofile;AgeInterval"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Country -->
+
+    <rdf:Description rdf:about="&metaprofile;Country"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Occupation -->
+
+    <owl:Class rdf:about="&metaprofile;Occupation"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Profile -->
+
+    <owl:Class rdf:about="&metaprofile;Profile"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#Age -->
+
+    <owl:Class rdf:about="&foaf;Age"/>
+    
+
+
+    <!-- http://xmlns.com/foaf/spec/#Person -->
+
+    <owl:Class rdf:about="&spec;Person"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AbroadCountry -->
+
+    <owl:NamedIndividual rdf:about="&profile;AbroadCountry">
+        <rdf:type rdf:resource="&metaprofile;GeoDemographical"/>
+        <rdf:type rdf:resource="&metaprofile;RangeBasedProfileIdentifier"/>
+        <rdf:type>
+            <owl:Class>
+                <owl:complementOf>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="&foaf_proje;hometown"/>
+                        <owl:hasSelf rdf:datatype="&xsd;boolean">true</owl:hasSelf>
+                    </owl:Restriction>
+                </owl:complementOf>
+            </owl:Class>
+        </rdf:type>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AcademicAgeValueMax -->
+
+    <owl:NamedIndividual rdf:about="&profile;AcademicAgeValueMax">
+        <foaf:ageValue rdf:datatype="&xsd;integer">67</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AcademicAgeValueMin -->
+
+    <owl:NamedIndividual rdf:about="&profile;AcademicAgeValueMin">
+        <foaf:ageValue rdf:datatype="&xsd;integer">22</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AcademicianAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;AcademicianAge"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AcademicianName -->
+
+    <owl:NamedIndividual rdf:about="&profile;AcademicianName">
+        <metaprofile:name rdf:datatype="&xsd;string">Academician</metaprofile:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AcademicianOccupation -->
+
+    <owl:NamedIndividual rdf:about="&profile;AcademicianOccupation">
+        <foaf:can-be rdf:datatype="&xsd;string">Academician</foaf:can-be>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AllergicPeople -->
+
+    <owl:NamedIndividual rdf:about="&profile;AllergicPeople">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <rdfs:comment rdf:datatype="&xsd;string">People who has at least one allergic reaction</rdfs:comment>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AllergicThings -->
+
+    <owl:NamedIndividual rdf:about="&profile;AllergicThings">
+        <rdfs:comment rdf:datatype="&xsd;string">All kinds of allergic things that people can be allergic to.</rdfs:comment>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AnonymousAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;AnonymousAge"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AnonymousAgeValueMax -->
+
+    <owl:NamedIndividual rdf:about="&profile;AnonymousAgeValueMax">
+        <foaf:ageValue rdf:datatype="&xsd;integer">90</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AnonymousAgeValueMin -->
+
+    <owl:NamedIndividual rdf:about="&profile;AnonymousAgeValueMin">
+        <foaf:ageValue rdf:datatype="&xsd;integer">12</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AnonymousName -->
+
+    <owl:NamedIndividual rdf:about="&profile;AnonymousName"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#AnonymousOccupation -->
+
+    <owl:NamedIndividual rdf:about="&profile;AnonymousOccupation">
+        <foaf:can-be rdf:datatype="&xsd;string">Anyone.</foaf:can-be>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Can -->
+
+    <owl:NamedIndividual rdf:about="&profile;Can">
+        <rdf:type rdf:resource="&foaf_proje;Person"/>
+        <foaf_proje:hasProfiles rdf:resource="&profile;PeanutAllergicPeople"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Cem -->
+
+    <owl:NamedIndividual rdf:about="&profile;Cem">
+        <rdf:type rdf:resource="&foaf_proje;Person"/>
+        <foaf_proje:hasProfiles rdf:resource="&profile;NonPorkMeatProfile"/>
+        <foaf_proje:hasProfiles rdf:resource="&profile;PeanutAllergicPeople"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#ChildAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;ChildAge">
+        <rdf:type rdf:resource="&metaprofile;AgeInterval"/>
+        <hasMaxValueAge rdf:resource="&profile;maxChildAge"/>
+        <hasMinValueAge rdf:resource="&profile;minChildAge"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#CompanyEmployeeAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;CompanyEmployeeAge"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#CompanyEmployeeAgeValueMax -->
+
+    <owl:NamedIndividual rdf:about="&profile;CompanyEmployeeAgeValueMax">
+        <foaf:ageValue rdf:datatype="&xsd;integer">65</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#CompanyEmployeeAgeValueMin -->
+
+    <owl:NamedIndividual rdf:about="&profile;CompanyEmployeeAgeValueMin">
+        <foaf:ageValue rdf:datatype="&xsd;integer">20</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#CompanyEmployeeName -->
+
+    <owl:NamedIndividual rdf:about="&profile;CompanyEmployeeName">
+        <metaprofile:name rdf:datatype="&xsd;string">Company Employee.</metaprofile:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#CompanyEmployeeOccupation -->
+
+    <owl:NamedIndividual rdf:about="&profile;CompanyEmployeeOccupation">
+        <foaf:can-be rdf:datatype="&xsd;string">CompanyEmployee</foaf:can-be>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#DiabeticProfile -->
+
+    <owl:NamedIndividual rdf:about="&profile;DiabeticProfile">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#DietMood -->
+
+    <owl:NamedIndividual rdf:about="&profile;DietMood">
+        <rdf:type rdf:resource="&metaprofile;Mood"/>
+        <rdf:type rdf:resource="&metaprofile;RangeBasedProfileIdentifier"/>
+        <metaprofile:hasMaxValue rdf:resource="&profile;maxCalories"/>
+        <metaprofile:hasMinValue rdf:resource="&profile;minCalories"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#DietProfile -->
+
+    <owl:NamedIndividual rdf:about="&profile;DietProfile">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <rdfs:comment xml:lang="en">This profile demonstrate a person&apos;s diet mood. It has a maximum amount of calories and a behavioral profile.</rdfs:comment>
+        <metaprofile:hasMood rdf:resource="&profile;DietMood"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#EggAllergicPeople -->
+
+    <owl:NamedIndividual rdf:about="&profile;EggAllergicPeople">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <rdfs:comment xml:lang="en">Profile who have allergic reaction to egg ingredient</rdfs:comment>
+        <isAllergicTo rdf:resource="&profile;EggIngredientMeal"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#EggIngredientMeal -->
+
+    <owl:NamedIndividual rdf:about="&profile;EggIngredientMeal">
+        <rdf:type rdf:resource="&metaprofile;DemographicalProperties"/>
+        <rdf:type rdf:resource="&metaprofile;PointBasedProfileIdentifier"/>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&FoodMenuOntology;hasIngredient"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="&FoodMenuOntology;Egg"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdf:type>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#HealthOccupation -->
+
+    <owl:NamedIndividual rdf:about="&profile;HealthOccupation">
+        <rdf:type rdf:resource="&metaprofile;Occupation"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#NonPorkMeatProfile -->
+
+    <owl:NamedIndividual rdf:about="&profile;NonPorkMeatProfile">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <canEat rdf:resource="&profile;nonPorkMeal"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#OnlyVegetables -->
+
+    <owl:NamedIndividual rdf:about="&profile;OnlyVegetables">
+        <rdf:type rdf:resource="&metaprofile;HeterogenicSet"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#PartnerAgeValueMax -->
+
+    <owl:NamedIndividual rdf:about="&profile;PartnerAgeValueMax"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#PartnerAgeValueMin -->
+
+    <owl:NamedIndividual rdf:about="&profile;PartnerAgeValueMin">
+        <foaf:ageValue rdf:datatype="&xsd;integer">35</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#PartnerName -->
+
+    <owl:NamedIndividual rdf:about="&profile;PartnerName">
+        <metaprofile:name rdf:datatype="&xsd;string">Partner.</metaprofile:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#PartnerOccupation -->
+
+    <owl:NamedIndividual rdf:about="&profile;PartnerOccupation">
+        <foaf:can-be rdf:datatype="&xsd;string">Partner.</foaf:can-be>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#PeanutAllergicPeople -->
+
+    <owl:NamedIndividual rdf:about="&profile;PeanutAllergicPeople">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <isAllergicTo rdf:resource="&profile;PeanutIngredientMeal"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#PeanutIngredientMeal -->
+
+    <owl:NamedIndividual rdf:about="&profile;PeanutIngredientMeal">
+        <rdf:type rdf:resource="&metaprofile;DemographicalProperties"/>
+        <rdf:type rdf:resource="&metaprofile;PointBasedProfileIdentifier"/>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&FoodMenuOntology;hasIngredient"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="&FoodMenuOntology;Peanut"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdf:type>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#ProfessorTouristProfile -->
+
+    <owl:NamedIndividual rdf:about="&profile;ProfessorTouristProfile">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <metaprofile:visits rdf:resource="&profile;AbroadCountry"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Selma -->
+
+    <owl:NamedIndividual rdf:about="&profile;Selma">
+        <rdf:type rdf:resource="&foaf_proje;Person"/>
+        <foaf_proje:hasProfiles rdf:resource="&profile;NonPorkMeatProfile"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#TouristAgeValueMax -->
+
+    <owl:NamedIndividual rdf:about="&profile;TouristAgeValueMax">
+        <foaf:ageValue rdf:datatype="&xsd;integer">90</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#TouristAgeValueMin -->
+
+    <owl:NamedIndividual rdf:about="&profile;TouristAgeValueMin">
+        <foaf:ageValue rdf:datatype="&xsd;integer">12</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#TouristName -->
+
+    <owl:NamedIndividual rdf:about="&profile;TouristName"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#TouristOccupation -->
+
+    <owl:NamedIndividual rdf:about="&profile;TouristOccupation">
+        <foaf:can-be rdf:datatype="&xsd;string">Tourist.</foaf:can-be>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#VegetarianProfile -->
+
+    <owl:NamedIndividual rdf:about="&profile;VegetarianProfile">
+        <rdf:type rdf:resource="&metaprofile;Profile"/>
+        <canEat rdf:resource="&profile;nonMeatMeal"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#VegetarianTouristProfile -->
+
+    <owl:NamedIndividual rdf:about="&profile;VegetarianTouristProfile">
+        <rdf:type rdf:resource="&metaprofile;HeterogenicSet"/>
+        <rdf:type rdf:resource="&metaprofile;PhysicologicalCondition"/>
+    </owl:NamedIndividual>
+	
+	<!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Doctor -->
+
+    <owl:NamedIndividual rdf:about="&profile;Doctor">
+		<rdf:type rdf:resource="&metaprofile;Profile"/>
+    </owl:NamedIndividual>
+	
+	<!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Nurse -->
+
+    <owl:NamedIndividual rdf:about="&profile;Nurse">
+		<rdf:type rdf:resource="&metaprofile;Profile"/>
+    </owl:NamedIndividual>
+	
+	
+	<!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Patient -->
+
+    <owl:NamedIndividual rdf:about="&profile;Patient">
+		<rdf:type rdf:resource="&metaprofile;Profile"/>
+    </owl:NamedIndividual>
+	
+	
+	<!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#Laboratory_Assistant -->
+
+    <owl:NamedIndividual rdf:about="&profile;Laboratory_Assistant">
+		<rdf:type rdf:resource="&metaprofile;Profile"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#YoungAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;YoungAge">
+        <rdf:type rdf:resource="&metaprofile;AgeInterval"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#maxCalories -->
+
+    <owl:NamedIndividual rdf:about="&profile;maxCalories">
+        <rdf:type rdf:resource="&metaprofile;DemographicalProperties"/>
+        <FoodMenuOntology:hasCalorificValue rdf:datatype="&xsd;int">1000</FoodMenuOntology:hasCalorificValue>
+    </owl:NamedIndividual>
+	
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#maxChildAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;maxChildAge">
+        <rdf:type rdf:resource="&foaf;Age"/>
+        <foaf:ageValue rdf:datatype="&xsd;int">12</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#maxYoungAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;maxYoungAge">
+        <rdf:type rdf:resource="&foaf;Age"/>
+        <foaf:ageValue rdf:datatype="&xsd;int">30</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#minCalories -->
+
+    <owl:NamedIndividual rdf:about="&profile;minCalories">
+        <rdf:type rdf:resource="&metaprofile;DemographicalProperties"/>
+        <FoodMenuOntology:hasCalorificValue rdf:datatype="&xsd;int">400</FoodMenuOntology:hasCalorificValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#minChildAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;minChildAge">
+        <rdf:type rdf:resource="&foaf;Age"/>
+        <foaf:ageValue rdf:datatype="&xsd;int">3</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#minYoungAge -->
+
+    <owl:NamedIndividual rdf:about="&profile;minYoungAge">
+        <rdf:type rdf:resource="&foaf;Age"/>
+        <foaf:ageValue rdf:datatype="&xsd;int">18</foaf:ageValue>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#nonMeatMeal -->
+
+    <owl:NamedIndividual rdf:about="&profile;nonMeatMeal">
+        <rdf:type rdf:resource="&metaprofile;HomogenicSet"/>
+        <rdf:type rdf:resource="&FoodMenuOntology;MealCourse"/>
+        <rdf:type>
+            <owl:Class>
+                <owl:complementOf>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="&FoodMenuOntology;hasIngredient"/>
+                        <owl:someValuesFrom rdf:resource="&FoodMenuOntology;Meat"/>
+                    </owl:Restriction>
+                </owl:complementOf>
+            </owl:Class>
+        </rdf:type>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/Profile.owl#nonPorkMeal -->
+
+    <owl:NamedIndividual rdf:about="&profile;nonPorkMeal">
+        <rdf:type rdf:resource="&metaprofile;HomogenicSet"/>
+        <rdf:type rdf:resource="&metaprofile;SetBasedProperties"/>
+        <rdf:type rdf:resource="&FoodMenuOntology;MealCourse"/>
+        <rdf:type>
+            <owl:Class>
+                <owl:complementOf>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="&FoodMenuOntology;hasIngredient"/>
+                        <owl:hasValue rdf:resource="&FoodMenuOntology;Pork"/>
+                    </owl:Restriction>
+                </owl:complementOf>
+            </owl:Class>
+        </rdf:type>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 3.4.2) http://owlapi.sourceforge.net -->
+

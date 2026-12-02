@@ -1,0 +1,407 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE rdf:RDF [
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY owl2 "http://www.w3.org/2006/12/owl2#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY owl2xml "http://www.w3.org/2006/12/owl2-xml#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+    <!ENTITY protege "http://protege.stanford.edu/plugins/owl/protege#" >
+    <!ENTITY foaf "http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#" >
+    <!ENTITY MetaProfile "http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#" >
+]>
+
+
+<rdf:RDF xmlns="http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#"
+     xml:base="http://semantic.ege.edu.tr/Ontology/MetaProfile.owl"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:protege="http://protege.stanford.edu/plugins/owl/protege#"
+     xmlns:owl2xml="http://www.w3.org/2006/12/owl2-xml#"
+     xmlns:foaf="http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl2="http://www.w3.org/2006/12/owl2#"
+     xmlns:MetaProfile="http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#">
+    <owl:Ontology rdf:about="http://semantic.ege.edu.tr/Ontology/MetaProfile.owl"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasCondition -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;hasCondition">
+        <rdfs:range rdf:resource="&MetaProfile;PhysicologicalCondition"/>
+        <rdfs:domain rdf:resource="&MetaProfile;Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasMaxValue -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;hasMaxValue">
+        <rdfs:domain rdf:resource="&MetaProfile;ProfileIdentifier"/>
+        <rdfs:range rdf:resource="&MetaProfile;ProfileProperties"/>
+        <rdfs:subPropertyOf rdf:resource="&MetaProfile;hasValue"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasMinValue -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;hasMinValue">
+        <rdfs:domain rdf:resource="&MetaProfile;ProfileIdentifier"/>
+        <rdfs:range rdf:resource="&MetaProfile;ProfileProperties"/>
+        <rdfs:subPropertyOf rdf:resource="&MetaProfile;hasValue"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasMood -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;hasMood">
+        <rdfs:range rdf:resource="&MetaProfile;Mood"/>
+        <rdfs:domain rdf:resource="&MetaProfile;Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#hasValue -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;hasValue"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#includes -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;includes">
+        <rdfs:domain rdf:resource="&MetaProfile;ProfileIdentifier"/>
+        <rdfs:range rdf:resource="&MetaProfile;ProfileProperties"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#visits -->
+
+    <owl:ObjectProperty rdf:about="&MetaProfile;visits">
+        <rdfs:domain rdf:resource="&MetaProfile;GeoDemographical"/>
+        <rdfs:range rdf:resource="&MetaProfile;ProfileIdentifier"/>
+        <rdfs:subPropertyOf rdf:resource="&owl;topObjectProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#maxValue -->
+
+    <owl:DatatypeProperty rdf:about="&MetaProfile;maxValue">
+        <rdfs:range rdf:resource="&xsd;int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#minValue -->
+
+    <owl:DatatypeProperty rdf:about="&MetaProfile;minValue">
+        <rdfs:range rdf:resource="&xsd;int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#name -->
+
+    <owl:DatatypeProperty rdf:about="&MetaProfile;name">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="&MetaProfile;Profile"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Age -->
+
+    <owl:Class rdf:about="&MetaProfile;Age">
+        <owl:equivalentClass rdf:resource="&foaf;Age"/>
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Demographical"/>
+        <rdfs:subClassOf rdf:resource="&MetaProfile;RangeBasedProfileIdentifier"/>
+        <rdfs:comment xml:lang="en">This is the age property that defines a range based profile identifier which makes a maximum and minimum range for a profile datatype property.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="&MetaProfile;Profile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Behavioral -->
+
+    <owl:Class rdf:about="&MetaProfile;Behavioral"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Blogger -->
+
+    <owl:Class rdf:about="&MetaProfile;Blogger">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Social"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Chatter -->
+
+    <owl:Class rdf:about="&MetaProfile;Chatter">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Social"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Country -->
+
+    <owl:Class rdf:about="&MetaProfile;Country">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;GeoDemographical"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Demographical -->
+
+    <owl:Class rdf:about="&MetaProfile;Demographical"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#DemographicalProperties -->
+
+    <owl:Class rdf:about="&MetaProfile;DemographicalProperties">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;ProfileProperties"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#GeoDemographical -->
+
+    <owl:Class rdf:about="&MetaProfile;GeoDemographical">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Demographical"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#HeterogenicSet -->
+
+    <owl:Class rdf:about="&MetaProfile;HeterogenicSet">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;SetBasedProfileIdentifier"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&MetaProfile;includes"/>
+                <owl:onClass rdf:resource="&MetaProfile;ProfileProperties"/>
+                <owl:minQualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:minQualifiedCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">This profile identifier defines the heterogenic set of set based profile identifier. If a profile identifier is not individuals from the same class, it is a heterogenic set.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="&MetaProfile;Profile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#HomogenicSet -->
+
+    <owl:Class rdf:about="&MetaProfile;HomogenicSet">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;SetBasedProfileIdentifier"/>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="&MetaProfile;includes"/>
+                        <owl:allValuesFrom rdf:resource="&MetaProfile;ProfileProperties"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="&MetaProfile;includes"/>
+                        <owl:onClass rdf:resource="&MetaProfile;ProfileProperties"/>
+                        <owl:minQualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:minQualifiedCardinality>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy rdf:resource="&MetaProfile;Profile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Income -->
+
+    <owl:Class rdf:about="&MetaProfile;Income">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Demographical"/>
+        <rdfs:subClassOf rdf:resource="&MetaProfile;RangeBasedProfileIdentifier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Location -->
+
+    <owl:Class rdf:about="&MetaProfile;Location">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;GeoDemographical"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Mood -->
+
+    <owl:Class rdf:about="&MetaProfile;Mood">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Behavioral"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Occupation -->
+
+    <owl:Class rdf:about="&MetaProfile;Occupation">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Demographical"/>
+        <rdfs:subClassOf rdf:resource="&MetaProfile;PointBasedProfileIdentifier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#PhysicologicalCondition -->
+
+    <owl:Class rdf:about="&MetaProfile;PhysicologicalCondition">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Behavioral"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#PointBasedProfileIdentifier -->
+
+    <owl:Class rdf:about="&MetaProfile;PointBasedProfileIdentifier">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;ProfileIdentifier"/>
+        <rdfs:comment xml:lang="en">This is a point based profile identifier which is an object or datatype property with a singular value like a tourist profile.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="&MetaProfile;Profile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Profile -->
+
+    <owl:Class rdf:about="&MetaProfile;Profile"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#ProfileIdentifier -->
+
+    <owl:Class rdf:about="&MetaProfile;ProfileIdentifier">
+        <rdfs:comment xml:lang="en">A Profile identifier is the key property of a profile which defines it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="&MetaProfile;Profile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#ProfileProperties -->
+
+    <owl:Class rdf:about="&MetaProfile;ProfileProperties"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#RangeBasedProfileIdentifier -->
+
+    <owl:Class rdf:about="&MetaProfile;RangeBasedProfileIdentifier">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;ProfileIdentifier"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&MetaProfile;hasMinValue"/>
+                <owl:onClass rdf:resource="&MetaProfile;ProfileProperties"/>
+                <owl:qualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:qualifiedCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&MetaProfile;hasMaxValue"/>
+                <owl:onClass rdf:resource="&MetaProfile;ProfileProperties"/>
+                <owl:qualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:qualifiedCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy rdf:resource="&MetaProfile;Profile"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Region -->
+
+    <owl:Class rdf:about="&MetaProfile;Region">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;GeoDemographical"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#SetBasedProfileIdentifier -->
+
+    <owl:Class rdf:about="&MetaProfile;SetBasedProfileIdentifier">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;ProfileIdentifier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#SetBasedProperties -->
+
+    <owl:Class rdf:about="&MetaProfile;SetBasedProperties">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;ProfileProperties"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#Social -->
+
+    <owl:Class rdf:about="&MetaProfile;Social"/>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/MetaProfile.owl#SocialNetworkUser -->
+
+    <owl:Class rdf:about="&MetaProfile;SocialNetworkUser">
+        <rdfs:subClassOf rdf:resource="&MetaProfile;Social"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semantic.ege.edu.tr/Ontology/foaf_proje.owl#Age -->
+
+    <owl:Class rdf:about="&foaf;Age"/>
+    
+
+
+    <!-- http://www.w3.org/2002/07/owl#Thing -->
+
+    <owl:Class rdf:about="&owl;Thing"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 3.4.2) http://owlapi.sourceforge.net -->
+

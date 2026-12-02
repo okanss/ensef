@@ -1,0 +1,2 @@
+SELECT ?cls ?res WHERE { OPTIONAL { BIND(<http://dbpedia.org/ontology/{c}> AS ?cls) <http://dbpedia.org/ontology/{c}> a <http://www.w3.org/2002/07/owl#Class> }
+OPTIONAL { <http://dbpedia.org/resource/{r}> <http://dbpedia.org/ontology/wikiPageRedirects>* ?res . FILTER NOT EXISTS { ?res <http://dbpedia.org/ontology/wikiPageRedirects> ?x } ?res ?p ?o } } LIMIT 1

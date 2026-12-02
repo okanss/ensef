@@ -1,0 +1,6 @@
+outputs/
+gold/
+raw/
+mysql/
+venv/
+*.sqlite

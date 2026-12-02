@@ -1,0 +1,1 @@
+ASK { { <http://dbpedia.org/ontology/{c}> a <http://www.w3.org/2002/07/owl#Class> } UNION { <http://dbpedia.org/resource/{r}> ?p ?o } }
