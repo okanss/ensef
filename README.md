@@ -1,5 +1,7 @@
 # ENSEF: Enrichment and Semantification Framework for social-media preferences
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758957.svg)](https://doi.org/10.5281/zenodo.24758957)
+
 Code, ontologies and SPARQL queries that accompany the article
 "ENSEF" (O. Bursa, M. O. Ünalır), submitted to *Electronics* (MDPI).
 
