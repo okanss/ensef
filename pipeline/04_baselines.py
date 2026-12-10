@@ -17,7 +17,10 @@ import requests
 B = pathlib.Path(os.environ.get('ENSEF_HOME', '.'))
 CACHE = sqlite3.connect(B / 'outputs/cache/baselines.sqlite')
 CACHE.execute('CREATE TABLE IF NOT EXISTS c (k TEXT PRIMARY KEY, v TEXT, t REAL)')
-SPOTLIGHT = 'https://api.dbpedia-spotlight.org/en/annotate'
+SPOTLIGHT = os.environ.get('SPOTLIGHT_URL', 'https://api.dbpedia-spotlight.org/en/annotate')
+SPOT_TAG = 'spotlightlocal' if 'SPOTLIGHT_URL' in os.environ else 'spotlight'   # local-server results never mix with public-service results
+# The local Spotlight 1.1 statistical server loads only its 'Default' disambiguator and rejects disambiguator=Document,
+# so local requests omit the parameter; the public-service call keeps the 2019 setting (Document).
 LOOKUP = 'https://lookup.dbpedia.org/api/search'
 REL = 'https://rel.cs.ru.nl/api'
 WIKI = 'https://en.wikipedia.org/w/api.php'
@@ -32,7 +35,7 @@ def cached(key, fn):
         try:
             v = fn()
             CACHE.execute('INSERT OR REPLACE INTO c VALUES (?,?,?)', (k, json.dumps(v), time.time())); CACHE.commit()
-            time.sleep(0.3)
+            if SPOT_TAG != 'spotlightlocal' or not key.startswith('spotlocal|'): time.sleep(0.3)   # no politeness delay for the local server
             return v
         except Exception as e:
             last = str(e); print(f'  retry {a+1}/4 for {key[:60]!r}: {last[:120]}', file=sys.stderr, flush=True); time.sleep(3 * (a + 1))
@@ -40,12 +43,12 @@ def cached(key, fn):
 
 def spotlight(text, conf, sup):
     def call():
-        r = requests.post(SPOTLIGHT, data={'text': text, 'confidence': conf, 'support': sup, 'disambiguator': 'Document'},
+        r = requests.post(SPOTLIGHT, data={'text': text, 'confidence': conf, 'support': sup, **({'disambiguator': 'Document'} if SPOT_TAG == 'spotlight' else {})},
                           headers={'Accept': 'application/json'}, timeout=60)
         if r.status_code != 200: raise RuntimeError(f'HTTP {r.status_code}')
         res = r.json().get('Resources') or []
         return [{'uri': x['@URI'], 'score': float(x.get('@similarityScore', 0)), 'surface': x.get('@surfaceForm', '')} for x in res]
-    return cached(f'spot|{conf}|{sup}|{text}', call)
+    return cached((f'spot|{conf}|{sup}|{text}' if SPOT_TAG == 'spotlight' else f'spotlocal|{SPOTLIGHT}|{conf}|{sup}|{text}'), call)
 
 def lookup(text):
     def call():
@@ -73,12 +76,21 @@ def wikisearch(text):
         return [{'uri': 'http://dbpedia.org/resource/' + h['title'].replace(' ', '_'), 'score': 1.0 / (i + 1)} for i, h in enumerate(hits)]
     return cached(f'wiki|{text}', call)
 
+PAUSE = B / 'logs/.spotlight_pause'   # pause: touch this file; resume: delete it (see pipeline/spotlight_ctl.sh)
+
+def wait_if_paused():
+    if PAUSE.exists():
+        print('PAUSED', time.strftime('%Y-%m-%d %H:%M'), file=sys.stderr, flush=True)
+        while PAUSE.exists(): time.sleep(5)
+        print('RESUMED', time.strftime('%Y-%m-%d %H:%M'), file=sys.stderr, flush=True)
+
 def write(name, items, fn):
     p = B / f'outputs/runs/{name}.csv'
     with open(p, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=['pref_id', 'source', 'name', 'category', 'predicted_uri', 'score', 'n_candidates', 'error'])
         w.writeheader()
         for i, it in enumerate(items, 1):
+            wait_if_paused()
             res = fn(it['name'])
             err = res.get('error', '') if isinstance(res, dict) else ''
             res = [] if isinstance(res, dict) else res
@@ -88,13 +100,15 @@ def write(name, items, fn):
             w.writerow({k: it.get(k, '') for k in ['pref_id', 'source', 'name', 'category']} |
                        {'predicted_uri': res[0]['uri'] if res else '', 'score': res[0]['score'] if res else '',
                         'n_candidates': len(res), 'error': err})
-            if i % 10 == 0: print(name, i, '/', len(items), file=sys.stderr, flush=True)
+            if i % 100 == 0: print(name, i, '/', len(items), file=sys.stderr, flush=True)
     print('written', p)
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--input', default=str(B / 'gold/gold_sample_ids.csv'))
     ap.add_argument('--system', default='all', choices=['all', 'spotlight', 'lookup', 'rel', 'wikisearch', 'available'])
+    ap.add_argument('--conf', type=float, nargs='+', default=CONFIDENCE, help='Spotlight confidence values (default: full scan)')
+    ap.add_argument('--support', type=int, nargs='+', default=SUPPORT, help='Spotlight support values (default: full scan)')
     ap.add_argument('--check', action='store_true', help='test each service once with "Chicago Bulls" and exit')
     a = ap.parse_args()
     if a.check:
@@ -109,9 +123,9 @@ def main():
     items = list(csv.DictReader(open(a.input, encoding='utf-8')))
     tag = pathlib.Path(a.input).stem
     if a.system in ('all', 'spotlight'):
-        for c in CONFIDENCE:
-            for s in SUPPORT:
-                write(f'spotlight_c{c}_s{s}_{tag}', items, lambda t, c=c, s=s: spotlight(t, c, s))
+        for c in a.conf:
+            for s in a.support:
+                write(f'{SPOT_TAG}_c{c}_s{s}_{tag}', items, lambda t, c=c, s=s: spotlight(t, c, s))
     if a.system in ('all', 'lookup'): write(f'lookup_{tag}', items, lookup)
     if a.system in ('all', 'rel', 'available'): write(f'rel_{tag}', items, rel)
     if a.system in ('all', 'wikisearch', 'available'): write(f'wikisearch_{tag}', items, wikisearch)
